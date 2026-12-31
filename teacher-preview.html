@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Дневник группы · макет</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 10% 80%,#e0ddf8,transparent 50%),radial-gradient(ellipse at 95% 70%,#f9e3dc,transparent 48%),#f5f3f8;color:#332d48;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:24px}header{border-bottom:1px solid #dcd5e6;padding:8px 0 20px;font:22px Georgia,serif}h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.2}h1{font-size:clamp(34px,6vw,52px);margin:8px 0}h2{font-size:28px}.muted{color:#6d647e}.tag{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:#715688}.panel{background:#ffffffb8;border:1px solid #e0d9e8;border-radius:22px;padding:22px;margin:16px 0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{background:#fff9;border:1px solid #e0d9e8;border-radius:18px;padding:15px}.stat strong{display:block;font:32px Georgia,serif;color:#513d70}select,button{font:inherit;color:inherit;background:#fff9;border:1px solid #dcd5e6;border-radius:12px;padding:9px 14px}button{cursor:pointer}button:focus-visible,select:focus-visible{outline:2px solid #715688}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.bar{height:8px;background:#e6daf7;border-radius:8px;overflow:hidden;margin:12px 0}.bar span{display:block;height:100%;background:#715688}.note{border-left:3px solid #b59ae0;padding:8px 14px;margin:10px 0;background:#f5f3f8;border-radius:4px 12px 12px 4px;white-space:pre-wrap;overflow-wrap:anywhere}.small{font-size:13px}.label{background:#e6daf7;border-radius:20px;padding:4px 12px;font-size:13px}.notice{border:1px solid #d5c6e6;padding:12px;border-radius:12px;color:#594771;margin:16px 0}@media(max-width:560px){main{padding:16px}.stats{grid-template-columns:1fr}.panel{padding:16px}}
+</style></head><body><main>
+<header>✿ Церемония жизни</header>
+<div class="tag" style="margin-top:24px">Кабинет преподавателя</div><h1>Дневник группы</h1>
+<div class="notice">Демонстрационный экран. Имена и записи вымышлены. Реальные данные здесь не подключены.</div>
+<div class="row"><label>День <select id="date"><option value="0">Сегодня</option><option value="1">Вчера</option></select></label></div>
+<div class="stats" id="stats"></div><h2>Ученики и ощущения</h2><div id="list"></div>
+<p class="muted small">В рабочей версии здесь должны отображаться только записи, которыми ученик явно согласился поделиться с преподавателем.</p>
+</main><script>
+const examples=[
+ {name:'Анна',days:[{count:12,notes:[['Смирение','Почувствовала спокойствие.'],['Наблюдение','Стало легче сосредоточиться.']]},{count:8,notes:[]}]},
+ {name:'Сергей',days:[{count:7,notes:[['Заземление','Появилось ощущение опоры.']]},{count:5,notes:[]}]},
+ {name:'Мария',days:[{count:0,notes:[]},{count:12,notes:[['Наполнение','Почувствовала прилив сил.']]}]}
+];
+const el=id=>document.getElementById(id);
+function node(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n}
+function render(){
+ const day=Number(el('date').value),total=examples.reduce((a,x)=>a+x.days[day].count,0);
+ el('stats').replaceChildren();[['Учеников',examples.length],['Практиковались',examples.filter(x=>x.days[day].count>0).length],['Пройдено путей',total]].forEach(([label,value])=>{const c=node('div',undefined,'stat');c.append(node('span',label,'muted small'),node('strong',value));el('stats').append(c)});
+ el('list').replaceChildren();examples.forEach(x=>{const d=x.days[day],card=node('section',undefined,'panel'),head=node('div',undefined,'row');head.append(node('h3',x.name),node('span',d.count+' из 12','label'));card.append(head);
+ const bar=node('div',undefined,'bar'),fill=node('span');fill.style.width=d.count/12*100+'%';bar.append(fill);card.append(bar);
+ if(!d.notes.length)card.append(node('p','Нет доступных заметок за этот день.','muted small'));
+ d.notes.forEach(([path,feeling])=>{const note=node('div',undefined,'note');note.append(node('strong',path),node('div',feeling));card.append(note)});el('list').append(card)
+ });
+}el('date').onchange=render;render();
+</script></body></html>

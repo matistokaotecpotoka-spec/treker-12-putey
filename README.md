@@ -15,3 +15,8 @@
 ## Публикация на GitHub
 
 Создайте репозиторий на GitHub, загрузите `index.html`, `README.md` и `LICENSE` через Add file → Upload files и подтвердите Commit changes. Для запуска скачайте файлы и откройте `index.html`.
+
+
+## Why it matters
+
+The 12 Paths Tracker helps students record their daily practice. It was created for Vladimir Volny’s students. They can mark the paths they complete and write down how they felt. This gives them a simple way to reflect on their experience. Recent updates added the names of all 12 Paths and a space for personal notes.

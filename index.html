@@ -1,58 +1,175 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>12 путей · Личный трекер</title>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Церемония жизни · 12 путей</title>
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 9% 80%,#e0ddf8,transparent 48%),radial-gradient(ellipse at 91% 70%,#f9e3dc,transparent 48%),#f5f3f8;background-attachment:fixed;color:#332d48;font:16px/1.5 system-ui,sans-serif}
-main{max-width:1000px;margin:auto;padding:20px 28px 40px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{font:22px Georgia,serif;border-bottom:1px solid #dcd5e6;padding:0 0 18px}.intro{text-align:center;padding:30px 0 12px}.tag{font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:#715688}h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.15}h1{font-size:clamp(34px,6vw,51px);margin:8px 0}h2{font-size:30px;margin:8px 0}h3{font-size:22px;margin:0 0 10px}.panel,.card{background:#ffffffb8;border:1px solid #e0d9e8;border-radius:22px;padding:20px;margin:14px 0}.login{max-width:460px;margin:20px auto}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.card{margin:0;padding:16px}.card.done{border-color:#b59ae0}button,input,textarea{font:inherit;color:inherit}button,input[type=text],input[type=date],textarea{border:1px solid #dcd5e6;border-radius:12px;background:#fff9;padding:10px 14px}button{cursor:pointer}.primary{background:#513d70;color:white;border:0}textarea{width:100%;margin-top:10px;resize:vertical;min-height:65px}input[type=checkbox]{width:19px;height:19px;accent-color:#513d70}label{cursor:pointer}.muted{color:#6d647e;font-size:14px}.bar{height:10px;background:#e6daf7;border-radius:10px;overflow:hidden;margin:12px 0}.bar span{display:block;background:#715688;height:100%}.flower{width:32px;height:32px;vertical-align:middle;color:#715688}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #715688;outline-offset:3px}[hidden]{display:none!important}
-@media(max-width:720px){main{padding:18px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:460px){.grid{grid-template-columns:1fr}header{font-size:19px}}
-</style></head><body><main>
-<header><span><svg class="flower" viewBox="0 0 40 40" fill="none" stroke="currentColor" aria-hidden="true"><g id="petals"></g><circle cx="20" cy="20" r="4"/></svg> Церемония жизни</span><button id="change" hidden>Сменить ник</button></header>
-<div class="intro"><div class="tag">Ежедневные практики</div><h1>12 путей пробуждения</h1></div>
-<form class="panel login" id="login"><h2>Твой трекер</h2><p class="muted">Введи любой ник, чтобы вести свои отметки.</p><label for="nick">Имя или ник</label><p><input id="nick" type="text" maxlength="60" required placeholder="Например, Луна"></p><button class="primary">Открыть трекер</button></form>
-<section id="tracker" hidden>
- <div class="panel"><div class="row"><h2 id="who"></h2><label>Дата <input type="date" id="day"></label></div><div class="bar"><span id="fill"></span></div><strong id="count" aria-live="polite"></strong><p class="muted">Выбирай дату, чтобы посмотреть прошлые отметки.</p></div>
- <div class="grid" id="cards"></div>
- <p class="muted" id="status" role="status">Записи сохраняются автоматически в этом браузере.</p>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#332d48;--muted:#6d647e;--purple:#513d70;--line:#dcd5e6;--lav:#e6daf7;--white:#faf9fa}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.5 system-ui,sans-serif;background:radial-gradient(ellipse at 9% 80%,#e0ddf8 0%,transparent 48%),radial-gradient(ellipse at 91% 70%,#f9e3dc 0%,transparent 48%),#f5f3f8;background-attachment:fixed}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #76559c;outline-offset:3px}
+.wrap{max-width:1120px;margin:auto;padding:0 36px 36px}
+header{display:flex;align-items:center;justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--line);gap:12px}
+.brand{display:flex;align-items:center;gap:12px;font:22px Georgia,serif}.logo{width:29px;height:29px;color:var(--purple)}
+.pill,.circle{border:1px solid var(--line);background:#ffffff36;border-radius:999px}.pill{padding:9px 18px;font-size:14px}.pill:hover,.circle:hover{border-color:var(--purple)}
+.intro{text-align:center;padding:32px 0 16px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.18em;color:#715688}
+h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.15}h1{font-size:clamp(34px,5vw,51px);letter-spacing:-.035em;margin:9px 0 0}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center;max-width:970px;margin:0 auto}
+.flower{position:relative;display:grid;place-items:center;aspect-ratio:1;max-width:460px;width:100%;margin:auto}
+.flower svg{width:100%;height:100%;overflow:visible}.center{position:absolute;inset:30%;border-radius:50%;background:#faf7f2;border:1px solid #d6ae6e;box-shadow:0 0 0 6px #f7f3ef;display:grid;place-content:center;text-align:center}
+.center strong{font:clamp(30px,5vw,53px)/1.1 Georgia,serif;color:#493761;font-variant-numeric:tabular-nums}.center span{font-size:14px;color:#765989;margin-top:5px}
+.panel{background:#ffffffb8;border:1px solid #ffffff85;border-radius:28px;padding:clamp(22px,3.3vw,36px);box-shadow:0 16px 55px #4e36500c}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font-size:13px}.badge{background:var(--lav);color:#493761;padding:5px 13px;border-radius:30px}
+h2{font-size:clamp(27px,3.4vw,36px);letter-spacing:-.025em;margin:16px 0 9px}.panel p{font-size:15px;line-height:1.55;margin:0 0 18px}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:16px 0}.circle{aspect-ratio:1;padding:0;min-width:0;font-size:15px}.circle.active,.primary{background:var(--purple);color:white;border-color:var(--purple)}.circle.done:not(.active){background:var(--lav);border-color:#c4aadb}
+.hint{color:var(--muted);font-size:13px;margin:14px 0}.primary{border:0;border-radius:999px;width:100%;padding:14px 18px;font-size:15px}.primary:hover{background:#634c84}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:20px 0}.foot{text-align:center;color:var(--muted);font-size:13px}
+.diary{max-width:970px;margin:18px auto}.diary[hidden],.practice[hidden]{display:none}.datebar{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.datebar input{border:1px solid var(--line);background:white;border-radius:12px;padding:8px}
+.entries{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}.entry{background:#ffffffa8;border:1px solid var(--line);border-radius:18px;padding:16px}.entry h3{margin:0 0 10px;font-size:21px}.entry label{display:flex;align-items:center;gap:8px;font-size:14px}.entry input{accent-color:var(--purple);width:18px;height:18px}.entry textarea,.note{width:100%;resize:vertical;min-height:70px;border:1px solid var(--line);border-radius:10px;background:#fff9;padding:9px;margin-top:9px;font-size:14px}
+.secondary{display:flex;gap:8px;margin-top:10px}.secondary button{flex:1}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+@media(max-width:720px){.wrap{padding:0 18px 24px}.layout{grid-template-columns:1fr;gap:14px}.flower{max-width:300px}.intro{padding:22px 0 10px}.entries{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:430px){.entries{grid-template-columns:1fr}.brand{font-size:18px}.panel{border-radius:22px}.flower{max-width:240px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.identity{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}.identity input{width:145px;border:1px solid var(--line);border-radius:20px;padding:8px 12px;background:#fff9}.header-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.petal.active path:first-child{fill:#9573ca}.petal.done path:first-child{fill:#a88bd6}.petal path:first-child{transition:fill .25s}.pill[aria-pressed=false]{opacity:.75}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="brand"><svg class="logo" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><g id="logoPetals"></g><circle cx="20" cy="20" r="4"/></svg>Церемония жизни</div>
+ <div class="header-actions"><form class="identity" id="identity"><label for="nick">Ник</label><input id="nick" maxlength="60" required placeholder="Твой ник"><button class="pill">Выбрать</button></form><button class="pill" id="sound" aria-pressed="true">Звук вкл.</button><button class="pill" id="toggle">Дневник</button></div>
+</header>
+<section class="practice" id="practice">
+ <div class="intro"><div class="eyebrow">Ежедневный ритуал · 5 минут</div><h1>12 путей пробуждения</h1></div>
+ <div class="layout">
+  <div class="flower">
+   <svg viewBox="0 0 420 420" aria-hidden="true">
+    <defs><linearGradient id="petalGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b59ae0"/><stop offset="1" stop-color="#e8c5d5"/></linearGradient></defs>
+    <circle cx="210" cy="210" r="198" fill="none" stroke="#cfbfe1" stroke-width="1"/>
+    <g id="petals"></g>
+   </svg>
+   <div class="center"><strong id="clock">5:00</strong><span id="clockLabel">12 путей</span></div>
+  </div>
+  <div class="panel">
+   <div class="meta"><span class="badge" id="dayBadge">Сегодня</span><span id="completed">Пройдено 0 из 12</span></div>
+   <h2 id="pathTitle">Пять минут для себя</h2>
+   <p id="description">Пройди 12 путей по очереди. Удели каждому 25 секунд и запиши свои ощущения в дневнике.</p>
+   <div class="steps" id="steps" aria-label="Выбор пути"></div>
+   <div class="hint" id="hint">По 25 секунд на путь. Двигайся мягко, в удобном темпе.</div>
+   <button class="primary" id="start">Начать практику · 5 минут</button>
+   <div class="secondary" id="sessionActions" hidden><button class="pill" id="pause">Пауза</button><button class="pill" id="finish">Отметить путь</button></div>
+  </div>
+ </div>
+ <div class="actions"><button class="pill" id="all">Все 12 путей</button></div>
 </section>
-</main><script>
-const paths=['Смирение','Заземление','Стремление','Притяжение','Расширение','Управление','Укрепление','Замедление','Наслаждение','Вдохновение','Наполнение','Наблюдение'];
+<section class="diary" id="diary" hidden>
+ <div class="intro"><div class="eyebrow">Личные записи</div><h1>Дневник практик</h1></div>
+ <div class="datebar"><label for="day">Дата</label><input id="day" type="date"><button class="pill" id="today">Сегодня</button><span id="diaryCount"></span></div>
+ <div class="entries" id="entries"></div>
+ <button class="pill" id="clear">Очистить выбранный день</button>
+</section>
+<p class="foot" id="status" role="status">Прогресс хранится в этом браузере. Пропущенный день не обнуляет записи.</p>
+</div>
+<script>
+const names=['Смирение','Заземление','Стремление','Притяжение','Расширение','Управление','Укрепление','Замедление','Наслаждение','Вдохновение','Наполнение','Наблюдение'];
 const el=id=>document.getElementById(id);
-for(let i=0;i<8;i++){const p=document.createElementNS('http://www.w3.org/2000/svg','ellipse');for(const [k,v] of Object.entries({cx:20,cy:10,rx:4,ry:9,transform:'rotate('+i*45+' 20 20)'}))p.setAttribute(k,v);el('petals').append(p)}
-function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-let records={},nick='',draft=[];
-try{records=JSON.parse(localStorage.getItem('simple-paths-v1')||'{}')||{}}catch{}
-function importPrevious(n){
+const key='simple-paths-v1';
+let profiles={},nick='',selected=0,remaining=300,running=false,started=false,timer=null,deadline=0,soundOn=true,audioContext=null,ambient=null;
+try{profiles=JSON.parse(localStorage.getItem(key)||'{}')||{};nick=localStorage.getItem('simple-paths-current-nick')||'';el('nick').value=nick}catch{el('status').textContent='Не удалось прочитать локальные записи.'}
+function dateString(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+const today=()=>dateString(new Date());
+el('day').value=today();
+function ensureProfile(){
+ if(Object.hasOwn(profiles,nick))return;
+ let prior={};
  try{
-  if(Object.hasOwn(records,n))return;
-  const grouped=JSON.parse(localStorage.getItem('group-paths-v1')||'{}')||{};
-  let prior=Object.hasOwn(grouped,n)?grouped[n]:null;
-  if(!prior&&!localStorage.getItem('simple-paths-migrated-v1')){
-   const marks=JSON.parse(localStorage.getItem('twelve-paths-v1')||'{}')||{};
-   const notes=JSON.parse(localStorage.getItem('twelve-paths-notes-v1')||'{}')||{};
-   if(Object.keys(marks).length||Object.keys(notes).length){
-    prior={};for(const date of new Set([...Object.keys(marks),...Object.keys(notes)])){
-     prior[date]=paths.map((_,i)=>({done:Boolean(marks[date]?.[i]),note:String(notes[date]?.[i]||'')}));
-    }
-    localStorage.setItem('simple-paths-migrated-v1','1');
-   }
+  if(!localStorage.getItem('simple-paths-migrated-v1')){
+   const old=JSON.parse(localStorage.getItem('twelve-paths-v1')||'{}')||{},notes=JSON.parse(localStorage.getItem('twelve-paths-notes-v1')||'{}')||{};
+   for(const date of new Set([...Object.keys(old),...Object.keys(notes)]))prior[date]=names.map((_,i)=>({done:Boolean(old[date]?.[i]),note:String(notes[date]?.[i]||'')}));
+   if(Object.keys(prior).length)localStorage.setItem('simple-paths-migrated-v1','1');
   }
-  if(prior){Object.defineProperty(records,n,{value:prior,writable:true,enumerable:true,configurable:true});localStorage.setItem('simple-paths-v1',JSON.stringify(records))}
  }catch{}
+ Object.defineProperty(profiles,nick,{value:prior,writable:true,enumerable:true,configurable:true});
 }
-function save(){try{if(!Object.hasOwn(records,nick))Object.defineProperty(records,nick,{value:{},writable:true,enumerable:true,configurable:true});records[nick][el('day').value]=draft;localStorage.setItem('simple-paths-v1',JSON.stringify(records));el('status').textContent='Записи сохранены в этом браузере.'}catch{el('status').textContent='Не удалось сохранить записи в браузере.'}}
-function count(){const n=draft.filter(x=>x.done).length;el('count').textContent='Выполнено '+n+' из 12';el('fill').style.width=n/12*100+'%'}
-function render(){
- const old=Object.hasOwn(records,nick)?records[nick]?.[el('day').value]:[];
- draft=paths.map((_,i)=>({done:Boolean(old?.[i]?.done),note:String(old?.[i]?.note||'')}));
- el('cards').replaceChildren();paths.forEach((name,i)=>{
-  const card=document.createElement('article');card.className='card'+(draft[i].done?' done':'');
+function save(){try{localStorage.setItem(key,JSON.stringify(profiles));localStorage.setItem('simple-paths-current-nick',nick);el('status').textContent='Записи сохранены в этом браузере.'}catch{el('status').textContent='Не удалось сохранить записи в браузере.'}}
+function marks(date=today()){return (Object.hasOwn(profiles,nick)?profiles[nick][date]||[]:[]).map(x=>Boolean(x?.done))}
+function mark(i,value=true,date=today()){ensureProfile();const a=profiles[nick][date]||[];a[i]={...a[i],done:value};profiles[nick][date]=a;save()}
+function getNote(date,i){return Object.hasOwn(profiles,nick)?profiles[nick][date]?.[i]?.note||'':''}
+function setNote(date,i,value){ensureProfile();const a=profiles[nick][date]||[];a[i]={...a[i],note:value};profiles[nick][date]=a;save()}
+function needNick(){if(nick)return false;el('status').textContent='Сначала введи свой ник вверху страницы.';el('nick').focus();return true}
+function unlockSound(){try{const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return Promise.resolve();if(!audioContext)audioContext=new Audio();return audioContext.state==='suspended'?audioContext.resume().catch(()=>{}):Promise.resolve()}catch{return Promise.resolve()}}
+function stopAmbient(){if(!ambient)return;try{ambient.gain.gain.setTargetAtTime(0,audioContext.currentTime,.05);ambient.source.stop(audioContext.currentTime+.25)}catch{}ambient=null}
+function startAmbient(){
+ if(!soundOn||!running||ambient||!audioContext||audioContext.state!=='running')return;
+ try{const size=audioContext.sampleRate*3,buffer=audioContext.createBuffer(1,size,audioContext.sampleRate),samples=buffer.getChannelData(0);for(let i=0;i<size;i++)samples[i]=Math.random()*2-1;
+ const source=audioContext.createBufferSource(),filter=audioContext.createBiquadFilter(),gain=audioContext.createGain();source.buffer=buffer;source.loop=true;filter.type='lowpass';filter.frequency.value=400;gain.gain.value=.025;source.connect(filter);filter.connect(gain);gain.connect(audioContext.destination);source.start();ambient={source,gain}}catch{}
+}
+function chime(){
+ if(!soundOn||!audioContext||audioContext.state!=='running')return;
+ try{const t=audioContext.currentTime,osc=audioContext.createOscillator(),gain=audioContext.createGain();osc.type='sine';osc.frequency.value=660;gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(.12,t+.025);gain.gain.exponentialRampToValueAtTime(.001,t+.6);osc.connect(gain);gain.connect(audioContext.destination);osc.start(t);osc.stop(t+.62)}catch{}
+}
+el('sound').onclick=()=>{soundOn=!soundOn;el('sound').textContent=soundOn?'Звук вкл.':'Звук выкл.';el('sound').setAttribute('aria-pressed',String(soundOn));if(soundOn)unlockSound().then(startAmbient);else stopAmbient()};
+el('identity').onsubmit=e=>{e.preventDefault();const n=el('nick').value.trim();if(!n)return;stop();nick=n;ensureProfile();save();selected=0;started=false;remaining=300;refresh();if(!el('diary').hidden)renderDiary()};
+const ns='http://www.w3.org/2000/svg';
+function svg(tag,attrs){const n=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));return n}
+for(let i=0;i<8;i++){el('logoPetals').append(svg('ellipse',{cx:20,cy:10,rx:4,ry:9,transform:'rotate('+i*45+' 20 20)'}))}
+for(let i=0;i<12;i++){
+ const g=svg('g',{transform:'rotate('+i*30+' 210 210)',class:'petal'});
+ g.append(svg('path',{d:'M210 211 C151 169 169 90 210 22 C251 90 269 169 210 211 Z',fill:'url(#petalGrad)',stroke:'#f9f5fc','stroke-width':1.2}));
+ g.append(svg('path',{d:'M210 174 L210 49 M210 100 L193 79 M210 124 L229 99',fill:'none',stroke:'#fff8eb','stroke-width':1.7,'stroke-linecap':'round'}));
+ el('petals').append(g);
+ const a=i*Math.PI/6;el('petals').append(svg('circle',{cx:210+198*Math.sin(a),cy:210-198*Math.cos(a),r:3.3,fill:'#b395cc'}));
+}
+function clock(){let s=Math.max(0,remaining);el('clock').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function refresh(){
+ const a=marks(),n=a.filter(Boolean).length;
+ Array.from(el('petals').querySelectorAll('g.petal')).forEach((g,i)=>{g.classList.toggle('active',started&&i===selected);g.classList.toggle('done',Boolean(a[i]))});
+ el('completed').textContent='Пройдено '+n+' из 12';
+ el('dayBadge').textContent='Сегодня';
+ el('steps').replaceChildren();
+ names.forEach((name,i)=>{const b=document.createElement('button');b.className='circle'+(i===selected?' active':'')+(a[i]?' done':'');b.textContent=i+1;b.title=name;b.setAttribute('aria-label',(i+1)+'. '+name);b.setAttribute('aria-pressed',String(i===selected));b.onclick=()=>{stop();selected=i;started=true;remaining=25;refresh()};el('steps').append(b)});
+ el('pathTitle').textContent=started?names[selected]:'Пять минут для себя';
+ el('description').textContent=started?'Путь '+(selected+1)+' из 12. Удели этому пути время и обрати внимание на свои ощущения.':'Пройди 12 путей по очереди. Удели каждому 25 секунд и запиши свои ощущения в дневнике.';
+ el('clockLabel').textContent=started?'Путь '+(selected+1)+' из 12':'12 путей';
+ el('start').textContent=running?'Практика идёт':started?'Продолжить практику':'Начать практику · 5 минут';
+ el('start').disabled=running;el('sessionActions').hidden=!started;el('sessionActions').style.display=started?'flex':'none';el('pause').textContent=running?'Пауза':'Продолжить';clock();
+}
+function stop(){running=false;stopAmbient();if(timer!==null)clearInterval(timer);timer=null}
+function advance(){
+ if(needNick())return;stop();mark(selected);chime();
+ if(selected===11){started=false;remaining=300;selected=0;refresh();el('hint').textContent='Практика завершена. Запиши ощущения в дневнике.';return}
+ selected++;remaining=25;started=true;refresh();if(!document.hidden)run(false);
+}
+function run(playChime=true){
+ if(needNick())return;
+ if(!started){const a=marks();selected=names.findIndex((_,i)=>!a[i]);if(selected<0)selected=0;started=true;remaining=25}
+ stop();running=true;deadline=Date.now()+remaining*1000;
+ timer=setInterval(()=>{remaining=Math.max(0,Math.ceil((deadline-Date.now())/1000));clock();if(!remaining)advance()},200);
+ if(soundOn)unlockSound().then(()=>{if(running&&soundOn){startAmbient();if(playChime)chime()}});
+ refresh();
+}
+el('start').onclick=run;el('pause').onclick=()=>{if(running){remaining=Math.max(1,Math.ceil((deadline-Date.now())/1000));stop();refresh()}else run()};
+el('finish').onclick=advance;
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&running){remaining=Math.max(1,Math.ceil((deadline-Date.now())/1000));stop();refresh()}});
+function openDiary(open){if(open&&needNick())return;if(open&&running){remaining=Math.max(1,Math.ceil((deadline-Date.now())/1000));stop();refresh()}el('practice').hidden=open;el('diary').hidden=!open;el('toggle').textContent=open?'К практике':'Дневник';if(open)renderDiary()}
+el('toggle').onclick=()=>openDiary(el('diary').hidden);el('all').onclick=()=>openDiary(true);
+function renderDiary(){
+ const date=el('day').value||today();el('day').value=date;el('entries').replaceChildren();
+ const count=()=>el('diaryCount').textContent='Пройдено '+marks(date).filter(Boolean).length+' из 12';count();
+ names.forEach((name,i)=>{
+  const card=document.createElement('article');card.className='entry';
   const h=document.createElement('h3');h.textContent=(i+1)+'. '+name;
-  const label=document.createElement('label'),box=document.createElement('input');box.type='checkbox';box.checked=draft[i].done;label.append(box,' Выполнено');
-  box.onchange=()=>{draft[i].done=box.checked;card.classList.toggle('done',box.checked);count();save()};
-  const note=document.createElement('textarea');note.placeholder='Что чувствовал?';note.setAttribute('aria-label','Ощущения — '+name);note.value=draft[i].note;
-  note.oninput=()=>{draft[i].note=note.value;save()};card.append(h,label,note);el('cards').append(card)
- });count()
+  const label=document.createElement('label'),box=document.createElement('input');box.type='checkbox';box.checked=Boolean(marks(date)[i]);label.append(box,'Путь выполнен');
+  box.onchange=()=>{mark(i,box.checked,date);count();refresh()};
+  const note=document.createElement('textarea');note.placeholder='Что чувствовал при выполнении?';note.setAttribute('aria-label','Ощущения — '+name);note.value=getNote(date,i);
+  note.oninput=()=>setNote(date,i,note.value);
+  card.append(h,label,note);el('entries').append(card);
+ });
 }
-el('login').onsubmit=e=>{e.preventDefault();const n=el('nick').value.trim();if(!n)return;importPrevious(n);nick=n;el('who').textContent=nick;el('day').value=today();el('login').hidden=true;el('tracker').hidden=false;el('change').hidden=false;render()};
-el('change').onclick=()=>{nick='';el('login').hidden=false;el('tracker').hidden=true;el('change').hidden=true;el('nick').focus()};
-el('day').onchange=()=>{if(!el('day').value)el('day').value=today();render()};
-</script></body></html>
+el('day').onchange=renderDiary;el('today').onclick=()=>{el('day').value=today();renderDiary()};
+el('clear').onclick=()=>{if(confirm('Очистить отметки и заметки выбранного дня?')){ensureProfile();delete profiles[nick][el('day').value];save();renderDiary();refresh()}};
+refresh();
+</script>
+</body>
+</html>
